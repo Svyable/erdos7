@@ -20,6 +20,7 @@ theorem no_small_odd_incongruent_coverings :
 
 /-- Bounds from computational verification. -/
 theorem computational_density_bound (S : OddCoveringSystem) :
-  S.toCoveringSystem.density ≤ 0.95 := by
+  let CS : CoveringSystem := { collection := S.collection, is_covering := S.is_covering }
+  CS.density ≤ 0.95 := by
   -- Import from computational results
   sorry

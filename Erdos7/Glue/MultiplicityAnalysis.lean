@@ -10,7 +10,7 @@ import Mathlib.Data.Real.Basic
 
 /-- Effective multiplicity bound from LCM constraints. -/
 theorem multiplicity_lower_bound_3 (S : OddCoveringSystem)
-  (lcm_9 : 9 ∣ S.toCoveringSystem.lcm_moduli) :
+  (lcm_9 : 9 ∣ S.lcm_moduli) :
   prime_multiplicity S 3 ≥ 2 := by
   sorry
 

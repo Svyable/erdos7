@@ -15,27 +15,41 @@ structure ResidueClass where
   representative : ℕ
   rep_valid : representative < modulus
 
-/-- A covering system is a finite collection of residue classes that cover ℤ. -/
-structure CoveringSystem where
+/-- A finite collection of residue classes (may or may not cover ℤ). -/
+structure ResidueClassCollection where
   classes : List ResidueClass
-  covers_all : ∀ n : ℤ, ∃ r ∈ classes, n ≡ r.representative mod r.modulus
+
+/-- A covering system is a collection that actually covers all integers. -/
+def IsCoveringSystem (S : ResidueClassCollection) : Prop :=
+  ∀ n : ℤ, ∃ r ∈ S.classes, n ≡ r.representative mod r.modulus
+
+/-- A covering system structure (guaranteed to cover). -/
+structure CoveringSystem where
+  collection : ResidueClassCollection
+  is_covering : IsCoveringSystem collection
 
 /-- The moduli of a covering system. -/
 def CoveringSystem.moduli (S : CoveringSystem) : Finset ℕ :=
-  Finset.ofList (S.classes.map (·.modulus))
+  Finset.ofList (S.collection.classes.map (·.modulus))
 
-/-- An incongruent covering system has no modulus dividing another. -/
-def CoveringSystem.IsIncongruent (S : CoveringSystem) : Prop :=
+/-- An incongruent collection has no modulus dividing another. -/
+def ResidueClassCollection.IsIncongruent (S : ResidueClassCollection) : Prop :=
   ∀ r₁ r₂ ∈ S.classes, r₁ ≠ r₂ → ¬(r₁.modulus ∣ r₂.modulus ∨ r₂.modulus ∣ r₁.modulus)
 
 /-- A covering system with all odd moduli. -/
-structure OddCoveringSystem extends CoveringSystem where
-  all_odd : ∀ r ∈ classes, Odd r.modulus
-  incongruent : IsIncongruent toCoveringSystem
+structure OddCoveringSystem where
+  collection : ResidueClassCollection
+  is_covering : IsCoveringSystem collection
+  all_odd : ∀ r ∈ collection.classes, Odd r.modulus
+  incongruent : collection.IsIncongruent
 
 /-- Get the underlying moduli as a finset for convenience. -/
 def OddCoveringSystem.moduliSet (S : OddCoveringSystem) : Finset ℕ :=
-  S.toCoveringSystem.moduli
+  Finset.ofList (S.collection.classes.map (·.modulus))
+
+/-- The LCM of the moduli of an odd covering system. -/
+def OddCoveringSystem.lcm_moduli (S : OddCoveringSystem) : ℕ :=
+  S.moduliSet.lcm id
 
 /-- Valuation/multiplicity of p in the moduli set. -/
 def prime_multiplicity (S : OddCoveringSystem) (p : ℕ) : ℕ :=

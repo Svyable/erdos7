@@ -17,7 +17,7 @@ theorem sperner_antichain_bound {A : Finset ℕ} {M : ℕ}
 
 /-- Application to 3-adic moduli in covering systems. -/
 theorem antichain_size_bound (S : OddCoveringSystem)
-  (lcm_9_or_15 : 9 ∣ S.toCoveringSystem.lcm_moduli ∨ 15 ∣ S.toCoveringSystem.lcm_moduli) :
+  (lcm_9_or_15 : 9 ∣ S.lcm_moduli ∨ 15 ∣ S.lcm_moduli) :
   let A := S.moduliSet.filter (· % 3 = 0)
   IsAntichain A ∧ A.card ≤ 42 := by -- Concrete bound for implementation
   sorry

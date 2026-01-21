@@ -9,7 +9,7 @@ import Erdos7.Defs
 
 /-- Axiom: Computational bound on covering density from exhaustive search. -/
 axiom computational_covering_density_bound :
-  ∀ S : OddCoveringSystem, S.toCoveringSystem.density ≤ 0.95
+  ∀ S : OddCoveringSystem, let CS : CoveringSystem := { collection := S.collection, is_covering := S.is_covering }; CS.density ≤ 0.95
 
 /-- Axiom: Multiplicity function bounds from computational analysis. -/
 axiom computational_multiplicity_bounds {p : ℕ} {S : OddCoveringSystem} :
