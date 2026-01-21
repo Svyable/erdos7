@@ -7,14 +7,13 @@ Hough-Nielsen bounds with antichain constraints.
 
 import Erdos7.Defs
 import Erdos7.Bounds.LCMBounds
-
-/-- Antichain size bound using Sperner's theorem. -/
-theorem antichain_size_bound {S : OddCoveringSystem}
-  (lcm_9_or_15 : 9 ∣ S.1.lcm id ∨ 15 ∣ S.1.lcm id) :
-  S.1.card ≤ 42 := by -- O(log log M) bound, placeholder value
-  sorry
+import Erdos7.Glue.AntichainBounds
 
 /-- Probabilistic contradiction using coverage probability bounds. -/
-theorem probabilistic_contradiction {S : OddCoveringSystem}
-  (antichain_bound : S.1.card ≤ 42) : False := by
+theorem probabilistic_contradiction (S : OddCoveringSystem) : False := by
+  -- Apply LCM condition
+  have lcm_condition := lcm_divisible_by_9_or_15 S
+  -- Apply antichain bound
+  have antichain_bound := antichain_size_bound S lcm_condition
+  -- The coverage probability argument would go here
   sorry
