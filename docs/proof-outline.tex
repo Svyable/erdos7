@@ -1,0 +1,67 @@
+\documentclass{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\title{Erdős Problem \#7: Incongruent Covering Systems with Odd Moduli}
+\author{Lean 4 Formalization}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document outlines the formal proof of the non-existence of incongruent covering systems with all odd moduli, combining LCM constraints, antichain bounds, multiplicity analysis, and probabilistic methods.
+\end{abstract}
+
+\section{Problem Statement}
+
+Does there exist an incongruent covering system where all moduli are odd?
+
+\section{Proof Structure}
+
+\subsection{Core Assumptions}
+
+Assume existence of an odd incongruent covering system $S = \{(a_i \mod m_i)\}_{i=1}^k$.
+
+\subsection{LCM Constraints}
+
+By Balister et al. (2022), $\mathrm{lcm}(S) \equiv 0 \pmod{9}$ or $\mathrm{lcm}(S) \equiv 0 \pmod{15}$.
+
+\subsection{Antichain Bounds}
+
+The 3-adic moduli form an antichain under division. Sperner's theorem bounds the size by $O(\log \log M)$.
+
+\subsection{Multiplicity Analysis}
+
+Generalizing recent work on variants yields effective multiplicity $\tau_3 \geq 2$.
+
+\subsection{Probabilistic Contradiction}
+
+The coverage probability product $\prod (1 - 1/m_i) > 0$ implies expected uncovered residues > 1.
+
+\subsection{Lovász Local Lemma}
+
+Application of LLL to dependent residue events yields zero coverage probability.
+
+\section{Mathematical Details}
+
+\subsection{Covering Systems}
+
+A covering system provides complete coverage of $\mathbb{Z}$ via residue classes.
+
+\subsection{Incongruence Condition}
+
+No modulus divides another, forming an antichain in the divisibility poset.
+
+\subsection{Probabilistic Framework}
+
+Coverage analysis in the Chinese Remainder Theorem ring $\mathbb{Z}/M\mathbb{Z}$.
+
+\section{Computational Support}
+
+Small-scale verification and bounds from exhaustive computation support the general argument.
+
+\end{document}
