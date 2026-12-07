@@ -2,7 +2,7 @@
 
 **Status: open. This repository does not contain a proof resolving Problem #7.** It contains exploratory Lean files, some with unproved axioms or `sorry`, and an independent checked finite-period arithmetic reduction.
 
-The question is whether finitely many residue classes cover all integers when the moduli are **pairwise distinct, odd, and greater than one**. See the [problem statement](https://www.erdosproblems.com/7) and its [Formal Conjectures translation](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/7.lean). Pairwise distinct is weaker than requiring that no modulus divide another. The divisibility-antichain variant is not the official formulation.
+The question is whether finitely many residue classes cover all integers when the moduli are **pairwise distinct, odd, and greater than one**. See the [problem statement](https://www.erdosproblems.com/7) and its [Formal Conjectures translation](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/7.lean). Pairwise distinct is weaker than requiring that no modulus divide another. The divisibility-antichain variant is not the official formulation and is already ruled out for moduli greater than one by [Balister et al., Theorem 1.2](https://arxiv.org/abs/1811.03547).
 
 ## Scope warning for the old Lean development
 
